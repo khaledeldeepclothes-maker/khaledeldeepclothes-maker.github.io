@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مصنع إبراهيم الديب للملابس الحريمي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:#0b0b0b;
+  color:#fff;
+  position: relative;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position: relative;
+
+  background-image: url("https://raw.githubusercontent.com/khaledeldeepclothes-maker/Ibrahim-/main/Background1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* OVERLAY */
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  z-index:1;
+}
+
+/* LOGO INSIDE HERO */
+.hero img{
+  max-width:320px;
+  border-radius:18px;
+  box-shadow:0 20px 50px rgba(255,255,255,.35);
+  position: relative;
+  z-index:2;
+}
+
+/* SECTIONS */
+section{
+  padding:110px 30px 70px;
+}
+.section-title{
+  font-family:'Amiri',serif;
+  font-size:36px;
+  text-align:center;
+  margin-bottom:35px;
+}
+.section-title::after{
+  content:'';
+  width:80px;
+  height:3px;
+  background:#ffce00;
+  display:block;
+  margin:12px auto 0;
+}
+
+/* PRODUCTS */
+.row{
+  display:flex;
+  gap:22px;
+  overflow-x:auto;
+}
+.card{
+  min-width:260px;
+  background:#1a1a1a;
+  border-radius:16px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.4s;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 20px 40px rgba(255,206,0,.4);
+}
+.image{
+  height:340px;
+  background-size:cover;
+  background-position:center;
+}
+
+/* TEXT */
+.about{
+  max-width:1000px;
+  margin:auto;
+  background:#111;
+  padding:45px;
+  border-radius:18px;
+  line-height:2.2;
+  font-size:18px;
+  text-align:center;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  opacity:.6;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:2000;
+}
+.modal-content{
+  background:#111;
+  padding:25px;
+  border-radius:18px;
+  text-align:center;
+}
+.modal-content img{
+  max-width:90vw;
+  max-height:70vh;
+  border-radius:14px;
+}
+.modal-content p{
+  margin-top:15px;
+  font-size:18px;
+  color:#ffce00;
+}
+
+/* MINI LOGO */
+#miniLogo {
+  position: fixed;
+  top: -70px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+  transition: top 0.7s ease, opacity 0.7s ease;
+  z-index: 1000;
+  opacity: 0;
+}
+#miniLogo.show {
+  top: 20px;
+  opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MINI LOGO -->
+<img src="https://raw.githubusercontent.com/khaledeldeepclothes-maker/Ibrahim-/main/Ko1.png"
+     id="miniLogo" alt="Logo">
+
+<!-- HERO -->
+<section class="hero">
+  <img src="https://raw.githubusercontent.com/khaledeldeepclothes-maker/Ibrahim-/main/Logo%202.png">
+</section>
+
+<!-- ABOUT -->
+<section>
+<div class="section-title">من نحن ؟</div>
+<div class="about">
+مصنع ملابس ابراهيم صلاح الديب متخصصين في صناعة الملابس الحريمي المودرن ولنا بصمة
+في سوق الملابس من حيث الموديلات والجودة والخامات المستخدمة.
+<br><br>
+لنا العديد من الشركاء مع كبرى معارض الملابس في مصر.
+<br><br>
+<b>معايير الجودة :</b><br>
+جودة الخامات (التركيبة – الوزن – الثبات – الرائحة)<br>
+جودة الخياطة والتصنيع (استقامة الخيوط – التناسق – قوة التماس)<br>
+ثبات اللون (تحمل الغسيل والفرك والتعرض للضوء)<br>
+دقة المقاسات وسلامة الإكسسوارات (أزرار – سحبات)<br>
+خلو المنتجات من الروائح الكريهة مع مراعاة المعايير البيئية<br>
+وإجراء اختبارات الأداء المختلفة لتلبية توقعات المستهلكين
+</div>
+</section>
+
+<!-- CLASSIC WINTER -->
+<section>
+<div class="section-title">كلاسيك شتوي</div>
+<div class="row">
+<script>
+for(let i=1;i<=21;i++){
+document.write(`
+<div class="card" onclick="openModal(this)">
+  <div class="image"
+  style="background-image:url('https://raw.githubusercontent.com/khaledeldeepclothes-maker/Ibrahim-/main/A${i}.jpg')">
+  </div>
+</div>`);
+}
+</script>
+</div>
+</section>
+
+<!-- MODERN WINTER -->
+<section>
+<div class="section-title">عصري شتوي</div>
+<div class="row">
+<script>
+for(let i=1;i<=18;i++){
+document.write(`
+<div class="card" onclick="openModal(this)">
+  <div class="image"
+  style="background-image:url('https://raw.githubusercontent.com/khaledeldeepclothes-maker/Ibrahim-/main/B${i}.jpg')">
+  </div>
+</div>`);
+}
+</script>
+</div>
+</section>
+
+<!-- OTHERS -->
+<section>
+<div class="section-title">منتجات أخرى</div>
+<div class="row">
+<script>
+for(let i=1;i<=24;i++){
+document.write(`
+<div class="card" onclick="openModal(this)">
+  <div class="image"
+  style="background-image:url('https://raw.githubusercontent.com/khaledeldeepclothes-maker/Ibrahim-/main/T${i}.jpg')">
+  </div>
+</div>`);
+}
+</script>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section>
+<div class="section-title"> للتواصل </div>
+<div class="about">
+<p>الإدارة : 00201029541041</p>
+<p>المبيعات : 00201200399598</p>
+<p>الفاكس : 0020452158174</p>
+<p>البريد الإلكتروني : Ibrahimeldeebclothes@gmail.com</p>
+<br>
+<p>
+البطاقة الضريبية : 623-566-478
+&nbsp;&nbsp; | &nbsp;&nbsp;
+السجل التجاري : 30722
+</p>
+</div>
+</section>
+
+<footer>© مصنع إبراهيم الديب للملابس الحريمي</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="closeModal()">
+  <div class="modal-content">
+    <img id="modalImg">
+    <p>من تصنيع مصنع إبراهيم الديب</p>
+  </div>
+</div>
+
+<script>
+function openModal(card){
+  document.getElementById("modal").style.display="flex";
+  document.getElementById("modalImg").src =
+    card.querySelector(".image").style.backgroundImage.slice(5,-2);
+}
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+
+/* MINI LOGO SCROLL */
+const miniLogo = document.getElementById("miniLogo");
+window.addEventListener("scroll", () => {
+  const heroHeight = document.querySelector(".hero").offsetHeight;
+  if(window.scrollY > heroHeight / 2){
+    miniLogo.classList.add("show");
+  } else {
+    miniLogo.classList.remove("show");
+  }
+});
+</script>
+
+</body>
+</html>
